@@ -28,6 +28,7 @@ GIT_COMMIT := $(shell git rev-parse HEAD | cut -c 1-8)
 
 FLAGS += -I./inc
 CCFLAGS +=  -DBUILD_VERSION="\"$(GIT_COMMIT)\""
+LDLIBS += -lm
 
 ifneq (, $(shell which bear))
 	BEAR := bear --append --
@@ -53,7 +54,7 @@ mem_check: iterapp
 
 iterapp: $(OBJ_PATHS)
 	echo $(OBJ_PATHS)
-	$(NVCC) $(NVCCFLAGS) -o $@ $^
+	$(NVCC) $(NVCCFLAGS) -o $@ $^ $(LDLIBS)
 
 $(OBJ_DIR)/%_c.o: $(SRC_DIR)/%.c
 	$(CC) $(CCFLAGS) $(FLAGS) -c $< -o $@
