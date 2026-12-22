@@ -1,0 +1,20 @@
+# Build artifacts
+obj/
+obj-sycl/
+iterapp
+iterapp-sycl
+
+# Measurement results
+output-*/
+
+# Python virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Compilation database
+compile_commands.json
+
+basic.txt
