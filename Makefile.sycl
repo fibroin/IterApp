@@ -1,0 +1,60 @@
+
+CXX = icpx
+CC  = gcc
+
+SRC_DIR  = src
+SYCL_DIR = src-sycl
+OBJ_DIR  = obj-sycl
+
+TARGET = iterapp-sycl
+
+C_FILES = iterapp.c \
+          host.c \
+          options.c \
+          utils.c
+
+SYCL_FILES = device.cpp \
+             simple-kernel.cpp
+
+C_OBJECTS = $(addprefix $(OBJ_DIR)/,$(C_FILES:.c=_c.o))
+SYCL_OBJECTS = $(addprefix $(OBJ_DIR)/,$(SYCL_FILES:.cpp=_cpp.o))
+
+OBJECTS = $(C_OBJECTS) $(SYCL_OBJECTS)
+
+GIT_COMMIT := $(shell git rev-parse HEAD | cut -c 1-8)
+
+FLAGS += -I./inc
+CCFLAGS += -DBUILD_VERSION=\"$(GIT_COMMIT)\"
+CXXFLAGS ?= -O2 -fsycl -fsycl-targets=nvptx64-nvidia-cuda,spir64 -Xsycl-target-backend=nvptx64-nvidia-cuda --cuda-gpu-arch=sm_75
+CXXFLAGS += -I./inc
+
+LDLIBS += -lm
+LDFLAGS += -fsycl -fsycl-targets=nvptx64-nvidia-cuda,spir64 -Xsycl-target-backend=nvptx64-nvidia-cuda --cuda-gpu-arch=sm_75
+
+ifneq (, $(shell which bear))
+    BEAR := bear --append --
+else
+    BEAR :=
+endif
+
+.PHONY: all clean help
+
+all: $(TARGET)
+
+$(TARGET): $(OBJECTS)
+	$(CXX) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+
+$(OBJ_DIR)/%_c.o: $(SRC_DIR)/%.c
+	mkdir -p $(dir $@)
+	$(CC) $(CCFLAGS) $(FLAGS) -c $< -o $@
+
+$(OBJ_DIR)/%_cpp.o: $(SYCL_DIR)/%.cpp
+	mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $(FLAGS) -c $< -o $@
+
+clean:
+	rm -rf $(OBJ_DIR) $(TARGET)
+
+help:
+	@echo "SYCL build: make -f Makefile.sycl"
+	@echo "Clean:      make -f Makefile.sycl clean"
