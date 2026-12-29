@@ -5,7 +5,7 @@ iterapp
 iterapp-sycl
 
 # Measurement results
-output-*/
+output*/
 basic.txt
 basic_sycl.txt
 
