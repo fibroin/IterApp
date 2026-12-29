@@ -37,6 +37,8 @@ else
     BEAR :=
 endif
 
+all: $(TARGET)
+
 time_detailed: CXXFLAGS+=-DTIME_DETAILED=1
 time_detailed: LDFLAGS+=-DTIME_DETAILED=1
 time_detailed: $(TARGET)
@@ -46,8 +48,6 @@ mem_check: LDFLAGS+=-DMEM_CHECK=1
 mem_check: $(TARGET)
 
 .PHONY: all clean help
-
-all: $(TARGET)
 
 $(TARGET): $(OBJECTS)
 	$(CXX) $(LDFLAGS) -o $@ $^ $(LDLIBS)

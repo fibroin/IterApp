@@ -6,7 +6,7 @@ make -f Makefile.sycl -B time_detailed
 
 ./tests/run_increase_iterations "_detailed"
 
-make -f Makefile.sycl -B iterapp
+make -f Makefile.sycl -B iterapp-sycl
 
 ./tests/run_increase_nodes "_standard"
 
