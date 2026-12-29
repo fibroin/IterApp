@@ -37,6 +37,14 @@ else
     BEAR :=
 endif
 
+time_detailed: CXXFLAGS+=-DTIME_DETAILED=1
+time_detailed: LDFLAGS+=-DTIME_DETAILED=1
+time_detailed: $(TARGET)
+
+mem_check: CXXFLAGS+=-DMEM_CHECK=1
+mem_check: LDFLAGS+=-DMEM_CHECK=1
+mem_check: $(TARGET)
+
 .PHONY: all clean help
 
 all: $(TARGET)
@@ -58,3 +66,5 @@ clean:
 help:
 	@echo "SYCL build: make -f Makefile.sycl"
 	@echo "Clean:      make -f Makefile.sycl clean"
+	@echo "Clean:      make -f Makefile.sycl time_detailed"
+	@echo "Clean:      make -f Makefile.sycl mem_check"
