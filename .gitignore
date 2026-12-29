@@ -6,6 +6,8 @@ iterapp-sycl
 
 # Measurement results
 output-*/
+basic.txt
+basic_sycl.txt
 
 # Python virtual environment
 venv/
@@ -16,5 +18,4 @@ __pycache__/
 
 # Compilation database
 compile_commands.json
-
-basic.txt
+src/projects.code-workspace
