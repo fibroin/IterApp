@@ -2,6 +2,7 @@
 #include <sycl/sycl.hpp>
 #include <sycl/ext/oneapi/experimental/graph.hpp>
 #include <optional>
+#include <math.h>
 #include "device.h"
 #include "host.h"
 #include "utils.h"
